@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Biblioteca {
     public static Libro consultsarLibro(List<Libro> lista, String isbn){
@@ -9,11 +10,9 @@ public class Biblioteca {
                 System.out.println("***¡LIBRO ENCONTRADO!***");
                 System.out.println(libro.toString());
                 return libro;
-            }else {
-                System.out.println("//NO SE ENCONTRO NINGUN LIBRO!//");
-                return null;
             }
         }
+        System.out.println("//LIBRO NO ENCONTRADO");
         return null;
     }
     public static void consultarLibros(List<Libro> lista){
@@ -60,6 +59,7 @@ public class Biblioteca {
     }
 
     public static void main(String[] args) {
+        Scanner sc = new  Scanner(System.in);
         List<Libro> libros = new ArrayList<>();
 
         libros.add(new Libro("DUNE", "1234567890", true));
@@ -68,11 +68,30 @@ public class Biblioteca {
         libros.add(new Libro("GOD EMPEROR OF DUNE", "0011001100", true));
         libros.add(new Libro("HERETICS OF DUNE", "6699669966", false));
         libros.add(new Libro("DUNE CHAPTERHOUSE", "BB00EE99AA", false));
+        int opc;
+        String s;
+        do {
+            System.out.println("*****MENU*****\n1.CONSULTAR LIBROS.\n2.CONSULTAR LIBRO.\n3.PRESTAR LIBRO.\n4.DEVOLVER LIBRO.\n5.SALIR.");
+             opc = sc.nextInt();
+             switch (opc) {
+                 case 1:
+                     consultarLibros(libros);
+                     System.out.println("'ANY KEY' PARA SALIR.");
+                     s = sc.next();
+                 break;
+                 case 2:
+                     System.out.println("***INGRESE EL ISBN DEL LIBRO: ");
+                     String isbn = sc.next();
+                     consultsarLibro(libros, isbn);
+                     System.out.println("'ANY KEY' PARA SALIR.");
+                     s = sc.next();
+                 break;
+                 case 3: prestarLibro(libros, "1122334455");  break;
+                 case 4: devolverLibro(libros, "6699669966", LocalDate.of(2026, 5, 21)); break;
+                 case 5: System.out.println("ADIOS!"); break;
 
-        consultarLibros(libros);
-        consultsarLibro(libros, "1234567890");
-        prestarLibro(libros, "1122334455");
-        devolverLibro(libros, "6699669966", LocalDate.of(2026, 5, 21));
+             }
+        }while(opc != 5);
 
     }
 }
