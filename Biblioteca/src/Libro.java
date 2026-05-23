@@ -1,11 +1,11 @@
 public class Libro {
     private String nombre;
-    private String isbm;
+    private String isbn;
     private boolean disponible;
 
     public  Libro(String nombre, String isbm, boolean disponible) {
         this.nombre = nombre;
-        this.isbm = isbm;
+        this.isbn = isbm;
         this.disponible = disponible;
     }
 
@@ -19,7 +19,7 @@ public class Libro {
 
     public void mostrarInfo(){
         System.out.println("Nombre: "+nombre);
-        System.out.println("ISBM: "+isbm);
+        System.out.println("ISBN: "+isbn);
     }
 
 }
