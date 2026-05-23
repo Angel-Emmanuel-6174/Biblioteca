@@ -6,7 +6,12 @@ public class Biblioteca {
     public static Libro consultsarLibro(List<Libro> lista, String isbn){
         for(Libro libro:lista){
             if(libro.getIsbn().equals(isbn)){
+                System.out.println("¡LIBRO ENCONTRADO!");
+                System.out.println(libro.toString());
                 return libro;
+            }else {
+                System.out.println("NO SE ENCONTRO NINGUN LIBRO!");
+                return null;
             }
         }
         return null;
@@ -18,12 +23,29 @@ public class Biblioteca {
         }
     }
 
-    public void prestarLibro(String isbn){
-
+    public static void prestarLibro(List<Libro>lista, String isbn){
+        for(Libro libro:lista){
+            if(libro.getIsbn().equals(isbn)){
+                if(libro.esDisponible()==true){
+                    System.out.println("***LIBRO PRESTADO***");
+                    System.out.println(libro.toString());
+                    libro.cambiarDisponibilidad(false);
+                }else {
+                    System.out.println("//LIBRO NO DISPONIBLE!//");
+                }
+            }
+        }
     }
 
-    public void devolverLibro(String isbn, LocalDate fecha){
-
+    public static void devolverLibro(List<Libro> lista, String isbn, LocalDate fecha){
+        for(Libro libro:lista){
+            if(libro.getIsbn().equals(isbn)){
+                System.out.println("***¡LIBRO DEVUELTO!***");
+                System.out.println(libro.toString());
+            }else {
+                System.out.println("No se encontró ningún libro");
+            }
+        }
     }
 
     public void aplicarMulta(){
@@ -40,13 +62,9 @@ public class Biblioteca {
         libros.add(new Libro("HERETICS OF DUNE", "6699669966", false));
         libros.add(new Libro("DUNE CHAPTERHOUSE", "BB00EE99AA", false));
 
-        consultarLibros(libros);
-        Libro libroEncontrado = consultsarLibro(libros, "1234567890");
-        if (libroEncontrado != null) {
-            System.out.println("¡Libro encontrado!");
-            System.out.println(libroEncontrado.toString());
-        } else {
-            System.out.println("No se encontró ningún libro");
-        }
+        //consultarLibros(libros);
+        consultsarLibro(libros, "1234567890");
+        prestarLibro(libros, "1234567890");
+
     }
 }
