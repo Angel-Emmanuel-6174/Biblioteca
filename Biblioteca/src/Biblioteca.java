@@ -43,11 +43,11 @@ public class Biblioteca {
             if(libro.getIsbn().equals(isbn)){
                 if(libro.esDisponible()==false){
                     System.out.println("***¡LIBRO DEVUELTO!***");
+                    System.out.println(libro.toString());
+                    libro.cambiarDisponibilidad(true);
                     if(LocalDate.now().isAfter(fecha)){
                         aplicarMulta();
                     }
-                    System.out.println(libro.toString());
-                    libro.cambiarDisponibilidad(true);
                 }else {
                     System.out.println("//EL LIBRO NO HA SIDO PRESTADO!//");
                 }
@@ -69,9 +69,9 @@ public class Biblioteca {
         libros.add(new Libro("HERETICS OF DUNE", "6699669966", false));
         libros.add(new Libro("DUNE CHAPTERHOUSE", "BB00EE99AA", false));
 
-        //consultarLibros(libros);
-        //consultsarLibro(libros, "1234567890");
-        //prestarLibro(libros, "6699669966");
+        consultarLibros(libros);
+        consultsarLibro(libros, "1234567890");
+        prestarLibro(libros, "1122334455");
         devolverLibro(libros, "6699669966", LocalDate.of(2026, 5, 21));
 
     }
