@@ -18,8 +18,14 @@ public class Libro {
     }
 
     public void mostrarInfo(){
-        System.out.println("Nombre: "+nombre);
-        System.out.println("ISBN: "+isbn);
+        System.out.println("------------------------------\nNombre: "+nombre+"ISBN: "+isbn+"\n------------------------------");
     }
+
+    @Override
+    public String toString() {
+        return "NOMBRE: " + this.nombre + " | ISBN: " + this.isbn;
+    }
+
+
 
 }
