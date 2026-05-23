@@ -69,7 +69,7 @@ public class Biblioteca {
         libros.add(new Libro("HERETICS OF DUNE", "6699669966", false));
         libros.add(new Libro("DUNE CHAPTERHOUSE", "BB00EE99AA", false));
         int opc;
-        String s;
+        String s, isbn;
         do {
             System.out.println("*****MENU*****\n1.CONSULTAR LIBROS.\n2.CONSULTAR LIBRO.\n3.PRESTAR LIBRO.\n4.DEVOLVER LIBRO.\n5.SALIR.");
              opc = sc.nextInt();
@@ -80,14 +80,32 @@ public class Biblioteca {
                      s = sc.next();
                  break;
                  case 2:
-                     System.out.println("***INGRESE EL ISBN DEL LIBRO: ");
-                     String isbn = sc.next();
+                     System.out.println("***INGRESE EL ISBN DEL LIBRO***");
+                     isbn = sc.next();
                      consultsarLibro(libros, isbn);
                      System.out.println("'ANY KEY' PARA SALIR.");
                      s = sc.next();
                  break;
-                 case 3: prestarLibro(libros, "1122334455");  break;
-                 case 4: devolverLibro(libros, "6699669966", LocalDate.of(2026, 5, 21)); break;
+                 case 3:
+                     System.out.println("***INGRESE EL ISBN DEL LIBRO A PRESTAR***");
+                     isbn = sc.next();
+                     prestarLibro(libros, isbn);
+                     System.out.println("'ANY KEY' PARA SALIR.");
+                     s = sc.next();
+                 break;
+                 case 4:
+                     System.out.println("***INGRESE EL ISBN DEL LIBRO A DEVOLVER***");
+                     isbn = sc.next();
+                     System.out.println("***INGRESE EL AÑO LIMITE DEL PRESTAMO*** [202X]");
+                     int year = sc.nextInt();
+                     System.out.println("***INGRESE EL MES LIMITE DEL PRESTAMO*** [X]");
+                     int mes = sc.nextInt();
+                     System.out.println("***INGRESE EL DIA LIMITE DEL PRESTAMO*** [X]");
+                     int dia = sc.nextInt();
+                     devolverLibro(libros, isbn, LocalDate.of(year, mes, dia));
+                     System.out.println("'ANY KEY' PARA SALIR.");
+                     s = sc.next();
+                 break;
                  case 5: System.out.println("ADIOS!"); break;
 
              }
