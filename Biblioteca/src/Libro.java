@@ -27,7 +27,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return "NOMBRE: " + this.nombre + " | ISBN: " + this.isbn;
+        return "NOMBRE: " + this.nombre + " | ISBN: " + this.isbn + " DISPONIBLE: " + this.disponible;
     }
 
 
