@@ -3,10 +3,14 @@ public class Libro {
     private String isbn;
     private boolean disponible;
 
-    public  Libro(String nombre, String isbm, boolean disponible) {
+    public  Libro(String nombre, String isbn, boolean disponible) {
         this.nombre = nombre;
-        this.isbn = isbm;
+        this.isbn = isbn;
         this.disponible = disponible;
+    }
+
+    public String getIsbn() {
+        return isbn;
     }
 
     public boolean esDisponible() {
