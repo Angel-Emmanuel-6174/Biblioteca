@@ -21,10 +21,6 @@ public class Libro {
         this.disponible = disponible;
     }
 
-    public void mostrarInfo(){
-        System.out.println("------------------------------\nNombre: "+nombre+"ISBN: "+isbn+"\n------------------------------");
-    }
-
     @Override
     public String toString() {
         return "NOMBRE: " + this.nombre + " | ISBN: " + this.isbn + " DISPONIBLE: " + this.disponible;
